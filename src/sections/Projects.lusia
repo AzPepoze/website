@@ -204,6 +204,27 @@
     gap: 6px;
   }
 
+  .chip {
+    transition: transform 200ms ease, border-color 200ms ease;
+  }
+
+  .chip:hover,
+  .chip:focus-visible {
+    border-color: var(--fg);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip {
+      transition: none;
+    }
+
+    .chip:hover,
+    .chip:focus-visible {
+      transform: none;
+    }
+  }
+
   .chip.on {
     background: var(--fg);
     border-color: var(--fg);
