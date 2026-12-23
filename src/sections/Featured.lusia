@@ -6,6 +6,7 @@
   import FeaturedPicker from "../components/FeaturedPicker.lusia";
   import ProjectSlider from "../components/ProjectSlider.lusia";
   import ProjectModal from "../components/ProjectModal.lusia";
+  import ButtonIcon from "../components/ButtonIcon.lusia";
   import { featuredCategories, labelFor, type Featured } from "../data/featured.ts";
   import { LIST_ENTER_MS, LIST_LEAVE_MS, fromLeft, fromRight, listRow, motion, reduced, wait } from "../motion.ts";
 
@@ -209,7 +210,7 @@
           </p>
           <div class="actions">
             <IF {SCREEN.PHONE}>
-              <button class="btn primary" type="button" onclick={() => openProject(item)}>More info</button>
+              <button class="btn primary" type="button" onclick={() => openProject(item)}><ButtonIcon />More info</button>
               <a class="icon-btn" href={item.url} target="_blank" rel="noopener" aria-label={labelFor(item.url)} title={labelFor(item.url)}>
                 <IF {linkIcon(item.url) !== ""}>
                   <img src={linkIcon(item.url)} alt="" />
@@ -218,11 +219,11 @@
                 </IF>
               </a>
             <ELSE>
-              <a class="btn" href={item.url} target="_blank" rel="noopener">{labelFor(item.url)}</a>
+              <a class="btn" href={item.url} target="_blank" rel="noopener"><ButtonIcon url={item.url} />{labelFor(item.url)}</a>
               <EACH {item.links} as={link} key={link.url}>
-                <a class="btn" href={link.url} target="_blank" rel="noopener">{link.label}</a>
+                <a class="btn" href={link.url} target="_blank" rel="noopener"><ButtonIcon url={link.url} />{link.label}</a>
               </EACH>
-              <button class="btn btn-ghost" type="button" onclick={() => openProject(item)}>More info</button>
+              <button class="btn btn-ghost" type="button" onclick={() => openProject(item)}><ButtonIcon />More info</button>
             </IF>
           </div>
         </EACH>
@@ -374,6 +375,10 @@
   }
 
   .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     padding: 8px 14px;
     border: 1.5px solid var(--fg);
     border-radius: 999px;
