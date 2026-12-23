@@ -411,7 +411,7 @@
     border-color: var(--fg);
   }
 
-  .scroll {
+  .list .scroll {
     flex: 1 1 0;
     min-height: 0;
     padding: 6px;
