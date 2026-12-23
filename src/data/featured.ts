@@ -180,6 +180,16 @@ const softwareItems: Featured[] = [
     images: [`${RAW}/AzPepoze/waifupaper/main/showcase/screen1.png`],
   }),
   software({
+    name: "waifu-randomizer",
+    desc: "Web app that shows random anime art from sources such as Waifu.im and Konachan.",
+    lang: "Svelte",
+    stars: 0,
+    url: "https://github.com/AzPepoze/waifu-randomizer",
+    image: `${RAW}/AzPepoze/waifu-randomizer/main/static/web-app-manifest-512x512.png`,
+    images: [`${RAW}/AzPepoze/waifu-randomizer/main/static/web-app-manifest-512x512.png`],
+    fit: "contain",
+  }),
+  software({
     name: "styleshift",
     desc: "Browser extension that injects custom CSS and JS to change how websites look and feel.",
     lang: "TypeScript",
