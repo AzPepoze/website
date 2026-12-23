@@ -2,6 +2,7 @@
   import StarCount from "./StarCount.lusia";
   import { EASE, ON, onDetach, props, variable, type Keyframes } from "lusiajs";
   import ProjectSlider from "./ProjectSlider.lusia";
+  import ButtonIcon from "./ButtonIcon.lusia";
   import { motion } from "../motion.ts";
   import { labelFor } from "../data/featured.ts";
 
@@ -135,9 +136,9 @@
 
             <div class="footer">
               <EACH {project.links} as={link} key={link.url}>
-                <a class="btn" href={link.url} target="_blank" rel="noopener">{link.label}</a>
+                <a class="btn" href={link.url} target="_blank" rel="noopener"><ButtonIcon url={link.url} />{link.label}</a>
               </EACH>
-              <a class="btn" href={project.url} target="_blank" rel="noopener">{labelFor(project.url)}</a>
+              <a class="btn" href={project.url} target="_blank" rel="noopener"><ButtonIcon url={project.url} />{labelFor(project.url)}</a>
             </div>
           </div>
         </div>
@@ -258,6 +259,9 @@
   }
 
   .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 8px 16px;
     border: 1.5px solid var(--fg);
     border-radius: 999px;
