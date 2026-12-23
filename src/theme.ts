@@ -1,5 +1,4 @@
 import { variable } from "lusiajs";
-import { reduced } from "./motion.ts";
 
 export type Theme = "light" | "dark";
 
@@ -22,7 +21,7 @@ export function applyTheme() {
   document.documentElement.dataset.theme = theme.value;
 }
 
-function flipTheme() {
+export function toggleTheme() {
   theme.value = theme.value === "dark" ? "light" : "dark";
   applyTheme();
   try {
@@ -30,9 +29,4 @@ function flipTheme() {
   } catch {
     // Storage may be blocked; the theme still applies for this visit.
   }
-}
-
-export function toggleTheme() {
-  if (reduced || !document.startViewTransition) flipTheme();
-  else document.startViewTransition(flipTheme);
 }
