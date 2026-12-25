@@ -5,10 +5,10 @@
     "": {
       "name": "temp-sveltekit-project",
       "dependencies": {
-        "lusiajs": "^0.2.1-beta.1",
+        "lusiajs": "^0.3.0-beta",
       },
       "devDependencies": {
-        "@lusiajs/vscode-support": "0.2.1-beta.1",
+        "@lusiajs/vscode-support": "0.3.0-beta",
         "@types/bun": "^1.4.5",
         "typescript": "^5.6.0",
       },
@@ -27,7 +27,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@lusiajs/vscode-support": ["@lusiajs/vscode-support@0.2.1-beta.1", "", { "dependencies": { "sass": "^1.80.0" } }, "sha512-0h/jUUVOIk4rjCI1xRhiUxQ49ghpP1cblebWt3QKEMZnMf8ueCcC0e49PzAss2LdFpd+/emxJsCAtFh7YPJkfA=="],
+    "@lusiajs/vscode-support": ["@lusiajs/vscode-support@0.3.0-beta", "", { "dependencies": { "sass": "^1.80.0" } }, "sha512-RP+YzsYaDCThHGA8c+7dncr6Kv/UopKOce9PdS2cfToWaCHa7o9P9VW0FoWJPoOCL5qsu1RCHyjnVr1mNoJgvw=="],
 
     "@parcel/watcher": ["@parcel/watcher@2.5.6", "", { "dependencies": { "detect-libc": "^2.0.3", "is-glob": "^4.0.3", "node-addon-api": "^7.0.0", "picomatch": "^4.0.3" }, "optionalDependencies": { "@parcel/watcher-android-arm64": "2.5.6", "@parcel/watcher-darwin-arm64": "2.5.6", "@parcel/watcher-darwin-x64": "2.5.6", "@parcel/watcher-freebsd-x64": "2.5.6", "@parcel/watcher-linux-arm-glibc": "2.5.6", "@parcel/watcher-linux-arm-musl": "2.5.6", "@parcel/watcher-linux-arm64-glibc": "2.5.6", "@parcel/watcher-linux-arm64-musl": "2.5.6", "@parcel/watcher-linux-x64-glibc": "2.5.6", "@parcel/watcher-linux-x64-musl": "2.5.6", "@parcel/watcher-win32-arm64": "2.5.6", "@parcel/watcher-win32-ia32": "2.5.6", "@parcel/watcher-win32-x64": "2.5.6" } }, "sha512-tmmZ3lQxAe/k/+rNnXQRawJ4NjxO2hqiOLTHvWchtGZULp4RyFeh6aU4XdOYBFe2KE1oShQTv4AblOs2iOrNnQ=="],
 
@@ -89,7 +89,7 @@
 
     "lines-and-columns": ["lines-and-columns@1.2.4", "", {}, "sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg=="],
 
-    "lusiajs": ["lusiajs@0.2.1-beta.1", "", { "dependencies": { "@happy-dom/global-registrator": "^15.11.0", "sass": "^1.80.0", "sass-embedded": "^1", "sucrase": "3.35.1" }, "peerDependencies": { "prettier": "^3.10.1", "typescript": "^5.6.0" }, "optionalPeers": ["prettier", "typescript"], "bin": { "lusia": "src/cli/index.ts" } }, "sha512-a3ChomCqpwvxS7D/uxk3mHjQIx7zJnUavt+4z6zsEn3WpkPxhQEObSNxm1uL+WE37VAwVy/LsWKfTSVLj8i50A=="],
+    "lusiajs": ["lusiajs@0.3.0-beta", "", { "dependencies": { "@happy-dom/global-registrator": "^15.11.0", "sass": "^1.80.0", "sass-embedded": "^1", "sucrase": "3.35.1" }, "peerDependencies": { "prettier": "^3.10.1", "typescript": "^5.6.0" }, "optionalPeers": ["prettier", "typescript"], "bin": { "lusia": "src/cli/index.ts" } }, "sha512-uWtLoK3bdRNRbUhGj0ECRIjq/iX5xvF+Cew52WrKza7g4jeW6AY/d7+Ikm0rzpi9mIyAJXEOY7tWBf9hp+4rWA=="],
 
     "mz": ["mz@2.7.0", "", { "dependencies": { "any-promise": "^1.0.0", "object-assign": "^4.0.1", "thenify-all": "^1.0.0" } }, "sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q=="],
 
@@ -174,13 +174,5 @@
     "webidl-conversions": ["webidl-conversions@7.0.0", "", {}, "sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g=="],
 
     "whatwg-mimetype": ["whatwg-mimetype@3.0.0", "", {}, "sha512-nt+N2dzIutVRxARx1nghPKGv1xHikU7HKdfafKkLNLindmPU/ch3U31NOCGGA/dmPcmb1VlofO0vnKAcsm0o/Q=="],
-
-    "lusiajs/sass": ["sass@1.97.3", "", { "dependencies": { "chokidar": "^4.0.0", "immutable": "^5.0.2", "source-map-js": ">=0.6.2 <2.0.0" }, "optionalDependencies": { "@parcel/watcher": "^2.4.1" }, "bin": { "sass": "sass.js" } }, "sha512-fDz1zJpd5GycprAbu4Q2PV/RprsRtKC/0z82z0JLgdytmcq0+ujJbJ/09bPGDxCLkKY3Np5cRAOcWiVkLXJURg=="],
-
-    "lusiajs/sass/chokidar": ["chokidar@4.0.3", "", { "dependencies": { "readdirp": "^4.0.1" } }, "sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA=="],
-
-    "lusiajs/sass/immutable": ["immutable@5.1.4", "", {}, "sha512-p6u1bG3YSnINT5RQmx/yRZBpenIl30kVxkTLDyHLIMk0gict704Q9n+thfDI7lTRm9vXdDYutVzXhzcThxTnXA=="],
-
-    "lusiajs/sass/chokidar/readdirp": ["readdirp@4.1.2", "", {}, "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg=="],
   }
 }

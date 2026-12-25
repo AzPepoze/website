@@ -10,10 +10,10 @@
 		"lint": "lusia lint ."
 	},
 	"dependencies": {
-		"lusiajs": "^0.2.1-beta.1"
+		"lusiajs": "^0.3.0-beta"
 	},
 	"devDependencies": {
-		"@lusiajs/vscode-support": "0.2.1-beta.1",
+		"@lusiajs/vscode-support": "0.3.0-beta",
 		"@types/bun": "^1.4.5",
 		"typescript": "^5.6.0"
 	}
