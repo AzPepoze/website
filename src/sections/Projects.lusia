@@ -233,6 +233,7 @@
 
   #projects {
     justify-content: flex-start;
+    height: max(100svh, 560px);
   }
 
   #projects > .wrap {

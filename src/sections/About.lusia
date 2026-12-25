@@ -235,6 +235,7 @@
   @include screen(PHONE) {
     #about {
       padding-top: 64px;
+      padding-bottom: var(--dock-space);
     }
 
     .grid {

@@ -206,4 +206,10 @@
       bottom: 176px;
     }
   }
+
+  @media (max-height: 480px) {
+    .built {
+      bottom: 112px;
+    }
+  }
 </style>

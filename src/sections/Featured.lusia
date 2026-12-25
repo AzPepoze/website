@@ -231,6 +231,7 @@
 
 <style>
   #featured {
+    height: max(100svh, 600px);
     padding-inline: clamp(24px, 4vw, 64px);
   }
 
@@ -509,8 +510,7 @@
 
   @include screen(PHONE) {
     #featured {
-      position: relative;
-      padding-bottom: calc(var(--dock-h) + 96px + env(safe-area-inset-bottom, 0px));
+      height: auto;
     }
 
     #featured > .wrap,
@@ -595,10 +595,6 @@
     }
 
     .pager {
-      position: absolute;
-      left: 24px;
-      right: 84px;
-      bottom: calc(var(--dock-h) + 32px + env(safe-area-inset-bottom, 0px));
       display: grid;
       grid-template-columns: 48px minmax(0, 1fr) 48px;
       align-items: center;
