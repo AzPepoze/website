@@ -74,7 +74,7 @@
       .catch(() => fetchRepos(SNAPSHOT_URL))
       .then((repos) => (cards.value = recent(repos)))
       .catch(() => (cards.value = []));
-    return glowOn(root, ".card");
+    return glowOn(root.querySelector<HTMLElement>(".recent")!, ".card");
   });
 </script>
 

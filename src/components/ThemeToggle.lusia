@@ -1,13 +1,13 @@
 <script>
-  import { EASE, MIDWAY, ON, variable } from "lusiajs";
+  import { EASE, MIDWAY, ON, variable, type Keyframes } from "lusiajs";
   import { theme, toggleTheme } from "../theme.ts";
   import { motion } from "../motion.ts";
 
-  const iconIn = {
+  const iconIn: Keyframes = {
     0: { opacity: 0, rotate: "-90deg", scale: "0.6" },
     1: [EASE.STYLE.BACK, EASE.OUT, { opacity: 1, rotate: "0deg", scale: "1" }],
   };
-  const iconOut = {
+  const iconOut: Keyframes = {
     0: { opacity: 1, rotate: "0deg", scale: "1" },
     1: { opacity: 0, rotate: "90deg", scale: "0.6" },
   };

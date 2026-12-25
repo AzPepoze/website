@@ -1,15 +1,4 @@
-type DayRepos = [repo: string, commits: number][];
-type Calendar = { start: string; weeks: number[][]; counts: number[][]; days: Record<string, DayRepos> };
-
-type Stats = {
-  repos: number;
-  stars: number;
-  contributions: number;
-  followers: number;
-  since: number;
-  updated: string;
-  calendar?: Calendar | null;
-};
+import type { Calendar, DayRepos, Stats } from "../src/data/types.ts";
 
 type CalendarDay = { date: string; contributionCount: number; contributionLevel: string };
 type RepoContributions = {

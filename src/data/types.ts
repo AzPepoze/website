@@ -23,3 +23,22 @@ export interface Repo {
 	updated_at: string;
 	logo?: string | null;
 }
+
+export type DayRepos = [repo: string, commits: number][];
+
+export interface Calendar {
+	start: string;
+	weeks: number[][];
+	counts: number[][];
+	days: Record<string, DayRepos>;
+}
+
+export interface Stats {
+	repos: number;
+	stars: number;
+	contributions: number;
+	followers: number;
+	since: number;
+	updated: string;
+	calendar?: Calendar | null;
+}

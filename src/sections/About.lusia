@@ -5,17 +5,8 @@
   import Heatmap from "../components/Heatmap.lusia";
   import RecentWork from "../components/RecentWork.lusia";
   import { fromLeft, fromRight, glowOn, listItem, motion } from "../motion.ts";
+  import type { Calendar, Stats } from "../data/types.ts";
 
-  type Calendar = { start: string; weeks: number[][]; counts: number[][] };
-  type Stats = {
-    repos: number;
-    stars: number;
-    contributions: number;
-    followers: number;
-    since: number;
-    updated: string;
-    calendar?: Calendar | null;
-  };
   type Status = "loading" | "ready" | "error";
 
   const STATS_URL = "/stats.json";
