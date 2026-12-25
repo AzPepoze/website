@@ -194,7 +194,7 @@
 
 <style>
   .lang-select {
-    position: fixed;
+    position: absolute;
     right: 84px;
     bottom: 20px;
     z-index: 100;

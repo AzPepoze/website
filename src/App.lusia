@@ -3,7 +3,6 @@
   import LoadScreen from "./components/LoadScreen.lusia";
   import BottomNav from "./components/BottomNav.lusia";
   import ThemeToggle from "./components/ThemeToggle.lusia";
-  import LangSelect from "./components/LangSelect.lusia";
   import Home from "./sections/Home.lusia";
   import About from "./sections/About.lusia";
   import Featured from "./sections/Featured.lusia";
@@ -31,7 +30,6 @@
 <div class="notranslate" translate="no">
   <BottomNav />
   <ThemeToggle />
-  <LangSelect />
 </div>
 
 <style global>
@@ -49,7 +47,7 @@
     --body: "M PLUS Rounded 1c", var(--noto), system-ui, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
     --dock-h: 56px;
-    --dock-space: calc(var(--dock-h) + 48px);
+    --dock-space: calc(var(--dock-h) + 48px + env(safe-area-inset-bottom, 0px));
   }
 
   :root[data-theme="light"] {
@@ -154,10 +152,6 @@
 
 
   @include screen(PHONE) {
-    :root {
-      --dock-space: calc(var(--dock-h) + 96px + env(safe-area-inset-bottom, 0px));
-    }
-
     .section {
       padding: clamp(56px, 11.4vh, 96px) 24px var(--dock-space);
     }

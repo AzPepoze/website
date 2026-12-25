@@ -1,5 +1,6 @@
 <script>
   import { ON, PRESET, SCREEN, listen, onAttach, type Keyframes } from "lusiajs";
+  import LangSelect from "../components/LangSelect.lusia";
   import { loaded } from "../loading.ts";
   import { letterBounce, fromLeft, fromRight, leave, motion } from "../motion.ts";
 
@@ -75,6 +76,8 @@
   <p class="built" animate={motion(fromRight)}>
     Built with <a href="https://lusia.azpepoze.com" target="_blank" rel="noopener">Lusia</a>, my own UI framework for Bun.
   </p>
+
+  <LangSelect />
 </section>
 
 <style>
