@@ -67,11 +67,11 @@
 </script>
 
 <nav class="dock" aria-label="Sections">
-  <span class={pillReady.value ? "pill ready" : "pill"} aria-hidden="true" animate={motion({ glide: pillTarget, duration: 300 })}></span>
+  <span class="pill" class:ready={pillReady} aria-hidden="true" animate={motion({ glide: pillTarget, duration: 300 })}></span>
   <EACH {SECTIONS} as={item} key={item.id}>
     <a
       id="dock-{item.id}"
-      class={active.value === item.id ? "dock-link on" : "dock-link"}
+      class="dock-link" class:on={active.value === item.id}
       href="#{item.id}"
       onclick={(event) => go(event, item.id)}
     >{item.label}</a>

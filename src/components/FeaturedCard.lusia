@@ -25,10 +25,6 @@
 
   const showImage = variable.compute(() => !!image && !failed.value);
 
-  function imageClass(ready: boolean): string {
-    return ["thumb-img", logo ? "logo" : "", ready ? "is-ready" : ""].filter(Boolean).join(" ");
-  }
-
   function markLoaded() {
     loaded.value = true;
     fade.play();
@@ -43,7 +39,9 @@
   <span class="thumb">
     <IF {showImage}>
       <img
-        class={imageClass(loaded.value)}
+        class="thumb-img"
+        class:logo={logo}
+        class:is-ready={loaded}
         src={image}
         alt=""
         loading="lazy"

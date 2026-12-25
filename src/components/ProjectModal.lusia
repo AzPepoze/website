@@ -1,6 +1,6 @@
 <script>
   import StarCount from "./StarCount.lusia";
-  import { EASE, ON, onDetach, props, variable, type Keyframes } from "lusiajs";
+  import { EASE, ON, keepFocus, onDetach, props, variable, type Keyframes } from "lusiajs";
   import ProjectSlider from "./ProjectSlider.lusia";
   import ButtonIcon from "./ButtonIcon.lusia";
   import { motion } from "../motion.ts";
@@ -34,42 +34,14 @@
     1: [EASE.STYLE.QUART, EASE.IN, { opacity: 0, scale: "0.96", translate: "0px 12px" }],
   };
 
-  const dialogEl = variable<HTMLElement | null>(null);
-
-  function focusCard(name: string) {
-    document.querySelector<HTMLElement>(`[data-project-card="${CSS.escape(name)}"]`)?.focus();
-  }
-
   function close() {
-    const name = project?.name;
     open = false;
-    if (name) focusCard(name);
-  }
-
-  function focusables(): HTMLElement[] {
-    return [...(dialogEl.value?.querySelectorAll<HTMLElement>("button, a[href], [tabindex='0']") ?? [])];
-  }
-
-  function trapFocus(event: KeyboardEvent) {
-    const items = focusables();
-    const first = items[0];
-    const last = items.at(-1);
-    if (!first || !last) return;
-    const active = document.activeElement;
-    if (event.shiftKey && (active === first || active === dialogEl.value)) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
   }
 
   function onKey(event: KeyboardEvent) {
-    if (event.key === "Escape") close();
-    else if (event.key === "Tab") trapFocus(event);
-    else return;
+    if (event.key !== "Escape") return;
     event.preventDefault();
+    close();
   }
 
   function onBackdrop(event: MouseEvent) {
@@ -80,13 +52,8 @@
     event.stopPropagation();
   }
 
-  function focusDialog() {
-    window.setTimeout(() => dialogEl.value?.focus(), 0);
-  }
-
   variable.autoRun(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) focusDialog();
   });
 
   onDetach(() => {
@@ -101,7 +68,7 @@
       { play: fadeOut, on: ON.DETACH, duration: 200 },
     ])}>
     <IF {project !== null}>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" tabindex="-1" bind-element={dialogEl}
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" use={keepFocus}
         animate={motion([
           { play: panelIn, on: ON.ATTACH, duration: 280 },
           { play: panelOut, on: ON.DETACH, duration: 200 },

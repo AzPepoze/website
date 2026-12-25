@@ -15,7 +15,6 @@
   const slides = images.map((src, index) => ({ src, index, video: src.includes("youtube") }));
   const current = variable(0);
   const paused = variable(false);
-  const imgClass = logo ? "logo" : "";
   let holdUntil = 0;
 
   function advance(delta: number) {
@@ -44,14 +43,6 @@
     event.preventDefault();
   }
 
-  function slideClass(index: number): string {
-    return current.value === index ? "slide on" : "slide";
-  }
-
-  function dotClass(index: number): string {
-    return current.value === index ? "dot on" : "dot";
-  }
-
   onAttach(() => {
     if (!auto) return;
     const timer = window.setInterval(() => {
@@ -66,11 +57,11 @@
   <IF {slides.length > 0}>
     <div class="stage">
       <EACH {slides} as={slide} key={slide.index}>
-        <div class={slideClass(slide.index)}>
+        <div class="slide" class:on={current.value === slide.index}>
           <IF {slide.video}>
             <iframe src={slide.src} title="{title} demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           <ELSE>
-            <img class={imgClass} src={slide.src} alt="{title} screenshot {slide.index + 1}" loading="lazy" decoding="async" />
+            <img class:logo={logo} src={slide.src} alt="{title} screenshot {slide.index + 1}" loading="lazy" decoding="async" />
           </IF>
         </div>
       </EACH>
@@ -85,7 +76,7 @@
       </button>
       <div class="dots">
         <EACH {slides} as={slide} key={slide.index}>
-          <button class={dotClass(slide.index)} type="button" aria-label="Image {slide.index + 1} of {slides.length}" onclick={() => go(slide.index)}></button>
+          <button class="dot" class:on={current.value === slide.index} type="button" aria-label="Image {slide.index + 1} of {slides.length}" onclick={() => go(slide.index)}></button>
         </EACH>
       </div>
     </IF>

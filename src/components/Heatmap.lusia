@@ -1,9 +1,8 @@
 <script>
   import { controller, EASE, ON, onAttach, props, SCOPE, setConfig, variable, type AnimateItem, type Keyframes } from "lusiajs";
   import { motion, pop, reduced } from "../motion.ts";
+  import type { Calendar } from "../data/types.ts";
 
-  type DayRepos = [repo: string, commits: number][];
-  type Calendar = { start: string; weeks: number[][]; counts: number[][]; days: Record<string, DayRepos> };
   type Cell = { day: number; level: number; key: string };
   type Column = { key: number; cells: Cell[]; enter: ReturnType<typeof wave> };
   type Row = { name: string; label: string };
@@ -36,11 +35,9 @@
   };
 
   const fit = variable({ cols: WEEKS, cell: MIN_CELL });
-  const style = variable.compute(() => `--cols: ${fit.value.cols}; --cell: ${fit.value.cell}px`);
   const NO_TIP: Tip = { head: "", count: "", rows: [], more: "", other: "", x: 0, y: 0, below: false };
   const tip = variable<Tip>(NO_TIP);
   const open = variable(false);
-  const tipStyle = variable.compute(() => placeStyle(tip.value));
   const tipRows = variable.compute(() => tip.value.rows);
   const tipMore = variable.compute(() => tip.value.more);
   const tipOther = variable.compute(() => tip.value.other);
@@ -108,11 +105,6 @@
     const cols = Math.max(1, Math.min(WEEKS, Math.floor((width + GAP) / (MIN_CELL + GAP))));
     const cell = (width - (cols - 1) * GAP) / cols;
     fit.value = { cols, cell };
-  }
-
-  function placeStyle(t: Tip): string {
-    const side = t.below ? `top: ${t.y}px` : `bottom: ${t.y}px`;
-    return `left: ${t.x}px; ${side}`;
   }
 
   function placeTip(wrap: HTMLElement, cell: HTMLElement): Place {
@@ -223,7 +215,7 @@
 </script>
 
 <div class="heatmap-wrap">
-  <div class="heatmap" style={style.value} tabindex="0" role="application" aria-label="Contribution calendar. Use arrow keys to inspect a day.">
+  <div class="heatmap" style:--cols={fit.value.cols} style:--cell={`${fit.value.cell}px`} tabindex="0" role="application" aria-label="Contribution calendar. Use arrow keys to inspect a day.">
     <EACH {columns} as={column} key={column.key}>
       <div class="col" animate={column.enter}>
         <EACH {column.cells} as={cell} key={cell.day}>
@@ -234,7 +226,7 @@
   </div>
   <p class="sr-only" aria-live="polite">{live.value}</p>
   <IF {open.value}>
-    <div class="tip" role="tooltip" style={tipStyle.value} animate={tipAnimate}>
+    <div class="tip" role="tooltip" style:left={`${tip.value.x}px`} style:top={tip.value.below ? `${tip.value.y}px` : null} style:bottom={tip.value.below ? null : `${tip.value.y}px`} animate={tipAnimate}>
       <div class="tip-body" animate={swapItem}>
         <p class="tip-head">{tip.value.head}</p>
         <p class="tip-count">{tip.value.count}</p>

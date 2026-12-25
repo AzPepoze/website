@@ -91,10 +91,6 @@
     choose(code);
   }
 
-  function optionClass(code: LangCode): string {
-    return current.value === code ? "option on" : "option";
-  }
-
   function optionSelected(code: LangCode): string {
     return current.value === code ? "true" : "false";
   }
@@ -127,7 +123,8 @@
       <EACH {LANGUAGES} as={language} index={i} key={language.code}>
         <li
           id="lang-{language.code}"
-          class={optionClass(language.code)}
+          class="option"
+          class:on={current.value === language.code}
           role="option"
           tabindex="-1"
           aria-selected={optionSelected(language.code)}

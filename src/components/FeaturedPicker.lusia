@@ -1,6 +1,6 @@
 <script>
   import StarCount from "./StarCount.lusia";
-  import { EASE, ON, onDetach, props, variable, type Keyframes } from "lusiajs";
+  import { EASE, ON, keepFocus, onDetach, props, variable, type Keyframes } from "lusiajs";
   import { motion } from "../motion.ts";
   import type { Featured } from "../data/featured.ts";
   import NoPreview from "./NoPreview.lusia";
@@ -26,13 +26,6 @@
     1: [EASE.STYLE.QUART, EASE.IN, { translate: "0px 100%" }],
   };
 
-  const sheetEl = variable<HTMLElement | null>(null);
-  let opener: HTMLElement | null = null;
-
-  function focusSheet() {
-    window.setTimeout(() => sheetEl.value?.focus(), 0);
-  }
-
   function close() {
     open = false;
   }
@@ -42,31 +35,10 @@
     open = false;
   }
 
-  function focusables(): HTMLElement[] {
-    return [...(sheetEl.value?.querySelectorAll<HTMLElement>("button, a[href]") ?? [])];
-  }
-
-  function trapFocus(event: KeyboardEvent) {
-    const items = focusables();
-    const first = items[0];
-    const last = items.at(-1);
-    if (!first || !last) return;
-    const active = document.activeElement;
-    if (event.shiftKey && (active === first || active === sheetEl.value)) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
   function onKey(event: KeyboardEvent) {
     if (event.key === "Escape") {
       event.preventDefault();
       close();
-    } else if (event.key === "Tab") {
-      trapFocus(event);
     }
   }
 
@@ -74,27 +46,12 @@
     if (event.target === event.currentTarget) close();
   }
 
-  function rowClass(i: number): string {
-    return index === i ? "row on" : "row";
-  }
-
   function rowPressed(i: number): string {
     return index === i ? "true" : "false";
   }
 
-  function thumbClass(item: Featured): string {
-    return item.fit === "contain" ? "thumb-img logo" : "thumb-img";
-  }
-
   variable.autoRun(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) {
-      opener = document.activeElement as HTMLElement | null;
-      focusSheet();
-    } else {
-      opener?.focus();
-      opener = null;
-    }
   });
 
   onDetach(() => {
@@ -108,7 +65,7 @@
       { play: fadeIn, on: ON.ATTACH, duration: 280 },
       { play: fadeOut, on: ON.DETACH, duration: 200 },
     ])}>
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Choose project" tabindex="-1" bind-element={sheetEl}
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Choose project" use={keepFocus}
       animate={motion([
         { play: sheetIn, on: ON.ATTACH, duration: 280 },
         { play: sheetOut, on: ON.DETACH, duration: 200 },
@@ -123,10 +80,10 @@
 
       <div class="scroll" data-prevent-page-scroll>
         <EACH {rows} as={row} key={row.item.name}>
-          <button class={rowClass(row.i)} type="button" aria-pressed={rowPressed(row.i)} onclick={() => pick(row.i)}>
+          <button class="row" class:on={index === row.i} type="button" aria-pressed={rowPressed(row.i)} onclick={() => pick(row.i)}>
             <span class="thumb">
               <IF {row.item.image}>
-                <img class={thumbClass(row.item)} src={row.item.image} alt="" loading="lazy" decoding="async" />
+                <img class="thumb-img" class:logo={row.item.fit === "contain"} src={row.item.image} alt="" loading="lazy" decoding="async" />
               <ELSE>
                 <NoPreview />
               </IF>
