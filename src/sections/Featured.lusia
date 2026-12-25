@@ -222,7 +222,8 @@
 <style>
   #featured {
     height: max(100svh, 600px);
-    padding-inline: clamp(24px, 4vw, 64px);
+    --side: clamp(24px, 4vw, 64px);
+    padding-inline: var(--side);
   }
 
   #featured > .wrap {
@@ -499,31 +500,22 @@
   }
 
   @include screen(PHONE) {
-    #featured {
-      height: auto;
-    }
-
     #featured > .wrap,
     .body,
     .spot-wrap,
     .spot {
-      flex: none;
+      flex: 0 1 auto;
     }
 
     .body {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto;
+      display: flex;
+      flex-direction: column;
       gap: 14px;
     }
 
     .media {
-      flex: none;
-      container-type: inline-size;
+      flex: 0 1 calc((100vw - 2 * var(--side)) * 9 / 16);
       touch-action: pan-y;
-    }
-
-    .media :global(.slider) {
-      width: 100%;
     }
 
     .media :global(img) {
