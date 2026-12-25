@@ -96,11 +96,11 @@ export function listItem(
 export function listRow(
   side: Side,
   index: number,
-  { step = LIST_STEP, duration = 450, distance = SLIDE_PX, attach = false }: { step?: number; duration?: number; distance?: number; attach?: boolean } = {},
+  { step = LIST_STEP, leaveStep = 25, duration = 450, distance = SLIDE_PX, attach = false }: { step?: number; leaveStep?: number; duration?: number; distance?: number; attach?: boolean } = {},
 ): AnimateItem[] {
   if (reduced) return [];
   const capped = Math.min(index, LIST_CAP);
-  const leave: AnimateItem = { play: slideOut(side === "left" ? -distance : distance), on: ON.DETACH, duration: 250, delay: (LIST_CAP - capped) * 25 };
+  const leave: AnimateItem = { play: slideOut(side === "left" ? -distance : distance), on: ON.DETACH, duration: 250, delay: (LIST_CAP - capped) * leaveStep };
   return [listItem(side, index, { step, duration, distance, attach }), leave];
 }
 

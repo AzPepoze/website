@@ -1,6 +1,6 @@
 <script>
   import StarCount from "../components/StarCount.lusia";
-  import { EASE, ON, SCREEN, controller, onAttach, variable, type Keyframes } from "lusiajs";
+  import { EASE, ON, SCREEN, controller, variable, type Keyframes } from "lusiajs";
   import SectionHead from "../components/SectionHead.lusia";
   import FeaturedCard from "../components/FeaturedCard.lusia";
   import FeaturedPicker from "../components/FeaturedPicker.lusia";
@@ -37,23 +37,13 @@
   const SWIPE_PX = 40;
   let swipeStartX: number | null = null;
 
-  const pillEl = variable<HTMLElement | null>(null);
-  const pillReady = variable(false);
+  const pillMove = motion({ play: { 0: {}, 1: {}, ease: [EASE.STYLE.QUINT, EASE.OUT] }, on: ON.MOVE, duration: 200 });
 
   const fade = controller();
   const fadeOut: Keyframes = {
     0: { opacity: 1 },
     1: [EASE.STYLE.QUAD, EASE.OUT, { opacity: 0 }],
   };
-
-  function placePill() {
-    const pill = pillEl.value;
-    const target = document.getElementById(`pick-${index.value}`);
-    if (!pill || !target) return;
-    pill.style.width = `${target.offsetWidth}px`;
-    pill.style.height = `${target.offsetHeight}px`;
-    pill.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
-  }
 
   function revealRow(i: number) {
     document.getElementById(`pick-${i}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -77,7 +67,6 @@
     selected.value = id;
     index.value = next;
     if (!changed && wasShown) {
-      placePill();
       revealRow(next);
       await crossfadeSpot(next, alive);
       return;
@@ -95,7 +84,6 @@
     await wait(LIST_ENTER_MS);
     if (!alive()) return;
     entering = false;
-    placePill();
   }
 
   function selectCategory(id: string) {
@@ -152,33 +140,13 @@
     return "";
   }
 
-  function tabClass(id: string): string {
-    return selected.value === id ? "tab on" : "tab";
-  }
-
   function tabPressed(id: string): string {
     return selected.value === id ? "true" : "false";
-  }
-
-  function rowClass(i: number): string {
-    return index.value === i ? "pick on" : "pick";
   }
 
   function rowPressed(i: number): string {
     return index.value === i ? "true" : "false";
   }
-
-  onAttach(() => {
-    placePill();
-    window.setTimeout(() => {
-      placePill();
-      pillReady.value = true;
-    }, 350);
-    const refresh = () => placePill();
-    window.addEventListener("resize", refresh);
-    document.fonts?.ready.then(refresh);
-    return () => window.removeEventListener("resize", refresh);
-  });
 </script>
 
 <section id="featured">
@@ -187,7 +155,7 @@
 
     <div class="tabs" animate={motion(fromLeft)}>
       <EACH {categories} as={category} key={category.id}>
-        <button class={tabClass(category.id)} type="button" aria-pressed={tabPressed(category.id)} onclick={() => selectCategory(category.id)}>{category.label}</button>
+        <button class="tab" class:on={selected.value === category.id} type="button" aria-pressed={tabPressed(category.id)} onclick={() => selectCategory(category.id)}>{category.label}</button>
       </EACH>
     </div>
 
@@ -245,9 +213,9 @@
         <div class="list" tabindex="0" role="listbox" aria-label="{selected.value} items" onkeydown={onListKey}>
           <div class="scroll" data-prevent-page-scroll bind-element={scrollEl}>
             <div class="track">
-              <span class={pillReady.value ? "pill ready" : "pill"} aria-hidden="true" bind-element={pillEl}></span>
+              <span class="pill" aria-hidden="true" style:--index={index} animate={pillMove}></span>
               <EACH {rows} as={row} key={row.item.name}>
-                <button id="pick-{row.i}" class={rowClass(row.i)} type="button" aria-pressed={rowPressed(row.i)} onclick={() => selectItem(row.i)} animate={rowMotion(row)}>
+                <button id="pick-{row.i}" class="pick" class:on={index.value === row.i} type="button" aria-pressed={rowPressed(row.i)} onclick={() => selectItem(row.i)} animate={rowMotion(row)}>
                   <FeaturedCard title={row.item.name} desc={row.item.desc} lang={row.item.lang} stars={row.item.stars} image={row.item.image} logo={row.item.fit === "contain"} />
                 </button>
               </EACH>
@@ -425,24 +393,20 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    --pick-height: 128px;
+    --pick-gap: 6px;
+    gap: var(--pick-gap);
   }
 
   .pill {
     position: absolute;
-    top: 0;
+    top: calc(var(--index) * (var(--pick-height) + var(--pick-gap)));
     left: 0;
-    width: 0;
-    height: 0;
-    opacity: 0;
+    width: 100%;
+    height: var(--pick-height);
     border-radius: 14px;
     background: var(--fg);
     pointer-events: none;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), width 200ms cubic-bezier(0.22, 1, 0.36, 1), height 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pill.ready {
-    opacity: 1;
   }
 
   .pick {
@@ -451,7 +415,7 @@
     display: flex;
     flex: none;
     align-items: center;
-    height: 128px;
+    height: var(--pick-height);
     padding: 8px 12px;
     border: none;
     border-radius: 14px;

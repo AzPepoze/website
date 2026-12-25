@@ -1,9 +1,9 @@
 <script>
   import StarCount from "../components/StarCount.lusia";
-  import { onAttach, variable } from "lusiajs";
+  import { ON, onAttach, variable } from "lusiajs";
   import SectionHead from "../components/SectionHead.lusia";
   import LangIcon from "../components/LangIcon.lusia";
-  import { LIST_ENTER_MS, LIST_LEAVE_MS, listItem, listRow, motion, wait } from "../motion.ts";
+  import { listItem, listRow, motion } from "../motion.ts";
   import type { Repo } from "../data/types.ts";
 
   type Status = "loading" | "error" | "ready";
@@ -17,7 +17,6 @@
   const status = variable<Status>("loading");
   const repos = variable<Repo[]>([]);
   const filter = variable("All");
-  const brokenLogos = variable<string[]>([]);
 
   const languages = variable.compute(() => {
     const names = new Set(repos.value.map((repo) => repo.language).filter((lang): lang is string => lang !== null));
@@ -26,45 +25,22 @@
 
   const chips = variable.compute(() => ["All", ...languages.value].map((name, i) => ({ name, i })));
   const ROW_BAND = 8;
-  function rowMotion(row: { i: number; entering: boolean }) {
-    if (row.entering) return listRow("right", row.i, { duration: 450, attach: true });
-    return listRow("right", row.i < ROW_BAND ? row.i : 0, { duration: row.i < ROW_BAND ? 450 : 350 });
+  const rowMove = motion({ on: ON.MOVE });
+
+  function rowMotion(i: number) {
+    return listRow("right", i < ROW_BAND ? i : 0, { duration: i < ROW_BAND ? 450 : 350, leaveStep: 0 });
   }
+
   const visible = variable.compute(() =>
     filter.value === "All" ? repos.value : repos.value.filter((repo) => repo.language === filter.value),
   );
-  let entering = false;
-  let switchToken = 0;
-  const hidden = variable(false);
-  const active = variable("All");
-  const rows = variable.compute(() => (hidden.value ? [] : visible.value.map((repo, i) => ({ repo, i, entering }))));
+  const rows = variable.compute(() => visible.value.map((repo, i) => ({ repo, i })));
 
   const listEl = variable<HTMLElement | null>(null);
 
-  // Latest click wins: the chip lights up at once and a newer click cancels the switch in flight.
-  async function selectFilter(name: string) {
-    if (active.value === name) return;
-    active.value = name;
-    const token = ++switchToken;
-    if (!hidden.value) {
-      hidden.value = true;
-      await wait(LIST_LEAVE_MS);
-      if (token !== switchToken) return;
-    }
-    entering = true;
+  function selectFilter(name: string) {
     filter.value = name;
     if (listEl.value) listEl.value.scrollTop = 0;
-    hidden.value = false;
-    await wait(LIST_ENTER_MS);
-    if (token === switchToken) entering = false;
-  }
-
-  function markBroken(name: string) {
-    if (!brokenLogos.value.includes(name)) brokenLogos.value = [...brokenLogos.value, name];
-  }
-
-  function showLogo(repo: Repo): boolean {
-    return repo.logo != null && !brokenLogos.value.includes(repo.name);
   }
 
   function byStars(a: Repo, b: Repo) {
@@ -107,23 +83,24 @@
     status.value = "ready";
   }
 
-  onAttach(() => {
+  async function loadRepos() {
     const snapshot = fetchSnapshot();
     const cached = readCache();
-    if (cached && Date.now() - cached.time < CACHE_TTL) {
-      showRepos(cached.data, snapshot);
-      return;
-    }
+    if (cached && Date.now() - cached.time < CACHE_TTL) return showRepos(cached.data, snapshot);
 
-    fetchJson(REPOS_URL)
-      .then((data) => {
-        writeCache(data);
-        return showRepos(data, snapshot);
-      })
-      .catch(() => {
-        if (cached) return showRepos(cached.data, snapshot);
-        return snapshot.then((data) => (data ? showRepos(data, snapshot) : (status.value = "error")));
-      });
+    try {
+      const data = await fetchJson(REPOS_URL);
+      writeCache(data);
+      await showRepos(data, snapshot);
+    } catch {
+      const old = cached?.data ?? (await snapshot);
+      if (old) await showRepos(old, snapshot);
+      else status.value = "error";
+    }
+  }
+
+  onAttach(() => {
+    void loadRepos();
   });
 </script>
 
@@ -138,7 +115,7 @@
   <ELSE>
     <div class="filters">
       <EACH {chips} as={chip} key={chip.name}>
-        <button class={active.value === chip.name ? "chip on" : "chip"} type="button" onclick={() => selectFilter(chip.name)} animate={motion(listItem("left", chip.i, { step: 30 }))}>
+        <button class="chip" class:on={filter.value === chip.name} type="button" onclick={() => selectFilter(chip.name)} animate={motion(listItem("left", chip.i, { step: 30 }))}>
           <IF {chip.name !== "All"}><LangIcon lang={chip.name} size={14} /><span class="notranslate" translate="no">{chip.name}</span><ELSE>{chip.name}</IF>
         </button>
       </EACH>
@@ -146,11 +123,14 @@
 
     <ul class="repos" data-prevent-page-scroll bind-element={listEl}>
       <EACH {rows} as={row} key={row.repo.name}>
-        <li class="row" animate={rowMotion(row)}>
+        <li class="row" animate={rowMove}>
+          <div animate={rowMotion(row.i)}>
           <a class="row-link" href={row.repo.html_url} target="_blank" rel="noopener">
             <span class="row-thumb">
-              <IF {showLogo(row.repo)}>
-                <img src={row.repo.logo} alt="" width="32" height="32" onerror={() => markBroken(row.repo.name)} />
+              <IF {row.repo.logo}>
+                <img src={row.repo.logo} alt="" width="32" height="32">
+                  <FALLBACK><LangIcon lang={row.repo.language} size={18} /></FALLBACK>
+                </img>
               <ELSE>
                 <LangIcon lang={row.repo.language} size={18} />
               </IF>
@@ -160,6 +140,7 @@
             <span class="row-meta mono"><LangIcon lang={row.repo.language} size={14} /><span class="notranslate" translate="no">{row.repo.language ?? "N/A"}</span></span>
             <span class="row-stars mono"><StarCount count={row.repo.stargazers_count} /></span>
           </a>
+          </div>
         </li>
       </EACH>
     </ul>
