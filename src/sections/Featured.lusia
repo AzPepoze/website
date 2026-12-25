@@ -134,12 +134,6 @@
     isOpen.value = true;
   }
 
-  function linkIcon(url: string): string {
-    if (url.includes("github.com")) return "/icons/github.png";
-    if (url.includes("youtube.com")) return "/icons/youtube.svg";
-    return "";
-  }
-
   function tabPressed(id: string): string {
     return selected.value === id ? "true" : "false";
   }
@@ -180,11 +174,7 @@
             <IF {SCREEN.PHONE}>
               <button class="btn primary" type="button" onclick={() => openProject(item)}><ButtonIcon />More info</button>
               <a class="icon-btn" href={item.url} target="_blank" rel="noopener" aria-label={labelFor(item.url)} title={labelFor(item.url)}>
-                <IF {linkIcon(item.url) !== ""}>
-                  <img src={linkIcon(item.url)} alt="" />
-                <ELSE>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" /></svg>
-                </IF>
+                <ButtonIcon url={item.url} />
               </a>
             <ELSE>
               <a class="btn" href={item.url} target="_blank" rel="noopener"><ButtonIcon url={item.url} />{labelFor(item.url)}</a>
@@ -578,20 +568,9 @@
       color: var(--fg);
     }
 
-    .icon-btn img {
+    .icon-btn :global(svg) {
       width: 22px;
       height: 22px;
-      object-fit: contain;
-    }
-
-    .icon-btn svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     .pager {
