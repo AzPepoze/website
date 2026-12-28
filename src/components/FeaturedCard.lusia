@@ -15,7 +15,6 @@
   });
 
   const loaded = variable(false);
-  const failed = variable(false);
   const fade = controller();
 
   const fadeIn: Keyframes = {
@@ -23,21 +22,15 @@
     1: { opacity: 1 },
   };
 
-  const showImage = variable.compute(() => !!image && !failed.value);
-
   function markLoaded() {
     loaded.value = true;
     fade.play();
-  }
-
-  function markFailed() {
-    failed.value = true;
   }
 </script>
 
 <span class="row">
   <span class="thumb">
-    <IF {showImage}>
+    <IF {image}>
       <img
         class="thumb-img"
         class:logo={logo}
@@ -47,9 +40,10 @@
         loading="lazy"
         decoding="async"
         onload={markLoaded}
-        onerror={markFailed}
         animate={motion({ play: fadeIn, on: ON.MANUAL, control: fade, duration: 300 })}
-      />
+      >
+        <FALLBACK><NoPreview /></FALLBACK>
+      </img>
     <ELSE>
       <NoPreview />
     </IF>
