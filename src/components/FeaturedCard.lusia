@@ -1,8 +1,7 @@
 <script>
   import StarCount from "./StarCount.lusia";
-  import { ON, controller, props, variable } from "lusiajs";
-  import type { Keyframes } from "lusiajs";
-  import { motion } from "../motion.ts";
+  import { props } from "lusiajs";
+  import ProjectImage from "./ProjectImage.lusia";
   import NoPreview from "./NoPreview.lusia";
 
   const { title, desc, lang, stars, image, logo } = props(class {
@@ -13,37 +12,12 @@
     image: string | null = null;
     logo = false;
   });
-
-  const loaded = variable(false);
-  const fade = controller();
-
-  const fadeIn: Keyframes = {
-    0: { opacity: 0 },
-    1: { opacity: 1 },
-  };
-
-  function markLoaded() {
-    loaded.value = true;
-    fade.play();
-  }
 </script>
 
 <span class="row">
   <span class="thumb">
     <IF {image}>
-      <img
-        class="thumb-img"
-        class:logo={logo}
-        class:is-ready={loaded}
-        src={image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        onload={markLoaded}
-        animate={motion({ play: fadeIn, on: ON.MANUAL, control: fade, duration: 300 })}
-      >
-        <FALLBACK><NoPreview /></FALLBACK>
-      </img>
+      <ProjectImage src={image} logo={logo} />
     <ELSE>
       <NoPreview />
     </IF>
@@ -82,26 +56,6 @@
     border-radius: 8px;
     border: 1px solid var(--line);
     background: var(--bg);
-  }
-
-  .thumb-img {
-    position: absolute;
-    inset: 0;
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-  }
-
-  .thumb-img.logo {
-    padding: 16%;
-    object-fit: contain;
-  }
-
-  .thumb-img.is-ready {
-    opacity: 1;
   }
 
   .text {

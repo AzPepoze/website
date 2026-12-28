@@ -4,6 +4,7 @@
   import { motion } from "../motion.ts";
   import type { Featured } from "../data/featured.ts";
   import NoPreview from "./NoPreview.lusia";
+  import ProjectImage from "./ProjectImage.lusia";
 
   type Row = { item: Featured; i: number };
 
@@ -83,7 +84,7 @@
           <button class="row" class:on={index === row.i} type="button" aria-pressed={rowPressed(row.i)} onclick={() => pick(row.i)}>
             <span class="thumb">
               <IF {row.item.image}>
-                <img class="thumb-img" class:logo={row.item.fit === "contain"} src={row.item.image} alt="" loading="lazy" decoding="async" />
+                <ProjectImage src={row.item.image} logo={row.item.fit === "contain"} />
               <ELSE>
                 <NoPreview />
               </IF>
@@ -225,19 +226,6 @@
     border-radius: 8px;
     border: 1px solid var(--line);
     background: var(--bg);
-  }
-
-  .thumb-img {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .thumb-img.logo {
-    padding: 14%;
-    object-fit: contain;
   }
 
   .text {

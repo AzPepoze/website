@@ -1,6 +1,7 @@
 <script>
   import { onAttach, props, variable } from "lusiajs";
   import NoPreview from "./NoPreview.lusia";
+  import ProjectImage from "./ProjectImage.lusia";
 
   const { images, title, auto, logo } = props(class {
     images: string[] = [];
@@ -61,7 +62,7 @@
           <IF {slide.video}>
             <iframe src={slide.src} title="{title} demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           <ELSE>
-            <img class:logo={logo} src={slide.src} alt="{title} screenshot {slide.index + 1}" loading="lazy" decoding="async" />
+            <ProjectImage src={slide.src} alt="{title} screenshot {slide.index + 1}" fit="contain" logo={logo} />
           </IF>
         </div>
       </EACH>
@@ -123,18 +124,11 @@
     pointer-events: auto;
   }
 
-  .slide img,
   .slide iframe {
     display: block;
     width: 100%;
     height: 100%;
     border: none;
-    object-fit: contain;
-  }
-
-  .slide img.logo {
-    box-sizing: border-box;
-    padding: 16%;
     object-fit: contain;
   }
 

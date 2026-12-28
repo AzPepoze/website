@@ -1,5 +1,5 @@
 <script>
-  import { ON, PRESET, SCREEN, listen, onAttach, type Keyframes } from "lusiajs";
+  import { ON, PRESET, SCREEN, controller, listen, onAttach, variable, type Keyframes } from "lusiajs";
   import LangSelect from "../components/LangSelect.lusia";
   import { loaded } from "../loading.ts";
   import { letterBounce, fromLeft, fromRight, leave, motion } from "../motion.ts";
@@ -9,6 +9,17 @@
     0: { translate: "0px 0px" },
     1: { translate: "4px 4px" },
   };
+  const logoReady = variable(false);
+  const logoFade = controller();
+  const logoIn: Keyframes = {
+    0: { opacity: 0 },
+    1: { opacity: 1 },
+  };
+
+  function markLogoLoaded() {
+    logoReady.value = true;
+    logoFade.play();
+  }
   const letters = [..."AzPepoze"].map((ch, index) => ({
     ch,
     enter: motion({ play: PRESET.SLIDE_UP, on: ON.ATTACH, options: { animateSpace: true }, duration: 600, delay: 80 + index * 70 }),
@@ -54,7 +65,7 @@
     <div class="hero-enter" animate={motion(fromLeft)}>
     <div class="hero-visual">
       <IF {loaded.value}>
-        <div class="logo-bg" animate={motion({ play: PRESET.SLIDE_UP, on: ON.ATTACH, duration: 900 })}><img class="logo" src="/img/logo.png" alt="" aria-hidden="true" width="96" height="96" /></div>
+        <div class="logo-bg" class:is-ready={logoReady} animate={motion({ play: logoIn, on: ON.MANUAL, control: logoFade, duration: 600 })}><img class="logo" src="/img/logo.png" alt="" aria-hidden="true" width="96" height="96" onload={markLogoLoaded} /></div>
       </IF>
       <h1 class="title-big notranslate" translate="no" aria-label="AzPepoze">
         <IF {loaded.value}>
@@ -137,6 +148,11 @@
     margin: calc(min(70vh, 90vw) / -2) 0 0 calc(min(70vh, 90vw) / -2);
     pointer-events: none;
     z-index: -1;
+    opacity: 0;
+  }
+
+  .logo-bg.is-ready {
+    opacity: 1;
   }
 
   .logo {

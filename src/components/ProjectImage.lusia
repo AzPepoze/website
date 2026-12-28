@@ -1,0 +1,95 @@
+<script>
+  import { ON, controller, props, variable } from "lusiajs";
+  import type { Keyframes } from "lusiajs";
+  import { motion } from "../motion.ts";
+  import MorphShape from "./MorphShape.lusia";
+  import NoPreview from "./NoPreview.lusia";
+
+  const { src, alt, fit, logo } = props(class {
+    src = "";
+    alt = "";
+    fit: "cover" | "contain" = "cover";
+    logo = false;
+  });
+
+  const loaded = variable(false);
+  const fade = controller();
+
+  const fadeIn: Keyframes = {
+    0: { opacity: 0 },
+    1: { opacity: 1 },
+  };
+
+  const fadeOut: Keyframes = {
+    0: { opacity: 1 },
+    1: { opacity: 0 },
+  };
+
+  function markLoaded() {
+    loaded.value = true;
+    fade.play();
+  }
+</script>
+
+<img
+  class="image"
+  class:contain={fit === "contain"}
+  class:logo={logo}
+  class:is-ready={loaded}
+  src={src}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+  onload={markLoaded}
+  animate={motion({ play: fadeIn, on: ON.MANUAL, control: fade, duration: 300 })}
+>
+  <LOADING>
+    <span class="wait" animate={motion({ play: fadeOut, on: ON.DETACH, duration: 300 })}>
+      <span class="shape">
+        <MorphShape />
+      </span>
+    </span>
+  </LOADING>
+  <FALLBACK><NoPreview failed={true} /></FALLBACK>
+</img>
+
+<style>
+  .image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  .contain {
+    object-fit: contain;
+  }
+
+  .logo {
+    padding: 16%;
+    object-fit: contain;
+  }
+
+  .is-ready {
+    opacity: 1;
+  }
+
+  .wait {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 100%;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .shape {
+    height: 40%;
+    aspect-ratio: 1;
+    max-height: 96px;
+  }
+</style>
